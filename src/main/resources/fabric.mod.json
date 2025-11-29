@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "id": "yaiba",
+  "version": "${version}",
+
+  "name": "Yaiba",
+  "description": "",
+  "authors": [],
+  "contact": {},
+
+  "license": "All-Rights-Reserved",
+  "icon": "assets/yaiba/icon.png",
+
+  "environment": "*",
+  "entrypoints": {
+    "fabric-datagen": ["net.clozy.yaiba.client.YaibaDataGenerator"],
+    "client": ["net.clozy.yaiba.client.YaibaClient"],
+    "main": ["net.clozy.yaiba.Yaiba"]
+  },
+
+  "mixins": [
+    "yaiba.mixins.json"
+    ,{
+      "config": "yaiba.client.mixins.json",
+      "environment": "client"
+    }
+  ],
+
+  "depends": {
+    "fabricloader": ">=${loader_version}",
+    "fabric": "*",
+    "minecraft": "${minecraft_version}"
+  }
+}
